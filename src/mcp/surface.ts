@@ -3,7 +3,7 @@
  *
  *   'full'    (default) — every operation, verbs included. Existing installs
  *                         see no change; e2e tool-count assertions hold.
- *   'starter'           — the ~20-op daily-driver set (STARTER_OPS below):
+ *   'starter'           — the daily-driver set (STARTER_OPS below):
  *                         the seven frozen verbs + the fallback daily ops +
  *                         whoami + the request_tools discovery meta-op. The
  *                         answer to the "85-tool wall" consumer complaint.
@@ -95,6 +95,12 @@ export const STARTER_OPS: ReadonlySet<string> = new Set([
   // starter connect lanes retire the "unknown tool: capture" FAQ, which only
   // works if the starter surface actually lists it.
   'capture',
+  // [INTERNAL IMAGE OVERLAY] The operator MCP can store and retrieve native
+  // page-owned images without widening the server ceiling to `full`. Keep
+  // these as direct literals: adding them to BRAIN_TOOL_ALLOWLIST would also
+  // grant them to every minion subagent.
+  'get_image',
+  'put_image',
 ]);
 
 /**

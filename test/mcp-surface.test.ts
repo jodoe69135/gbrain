@@ -91,6 +91,12 @@ describe('STARTER_OPS (WP4)', () => {
     expect(STARTER_OPS.has('whoami')).toBe(true);
     // D4: request_tools is listed on starter (+full) …
     expect(STARTER_OPS.has('request_tools')).toBe(true);
+    // Internal operator overlay: native image I/O is available on starter,
+    // but deliberately does not widen the Minions tool allow-list.
+    expect(STARTER_OPS.has('get_image')).toBe(true);
+    expect(STARTER_OPS.has('put_image')).toBe(true);
+    expect(BRAIN_TOOL_ALLOWLIST.has('get_image')).toBe(false);
+    expect(BRAIN_TOOL_ALLOWLIST.has('put_image')).toBe(false);
   });
 
   it('D4: request_tools is NOT on the verbs surface', () => {
